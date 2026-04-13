@@ -1,0 +1,4 @@
+# Ignore evaluation outputs
+results/
+*.safetensors
+visualization/

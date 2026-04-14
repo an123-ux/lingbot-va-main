@@ -1,0 +1,11 @@
+{"time":"2026-04-14T07:02:48.299233324Z","level":"INFO","msg":"wandb-core"}
+{"time":"2026-04-14T07:02:48.302398342Z","level":"INFO","msg":"stream: starting","core version":"0.25.1"}
+{"time":"2026-04-14T07:02:48.985691295Z","level":"INFO","msg":"stream: created new stream","id":"l5n8lncm"}
+{"time":"2026-04-14T07:02:48.985887752Z","level":"INFO","msg":"handler: started"}
+{"time":"2026-04-14T07:02:48.987470858Z","level":"INFO","msg":"stream: started"}
+{"time":"2026-04-14T07:02:48.987474859Z","level":"INFO","msg":"writer: started","stream_id":"l5n8lncm"}
+{"time":"2026-04-14T07:02:48.987510483Z","level":"INFO","msg":"sender: started"}
+{"time":"2026-04-14T07:02:49.984344247Z","level":"INFO","msg":"filestream: sending request","total_files":1,"console_offset":0,"console_lines":1}
+{"time":"2026-04-14T07:02:50.55806109Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-04-14T07:03:04.984943245Z","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":0,"events_lines":2,"console_offset":0,"console_lines":4,"uploaded_len":2}
+{"time":"2026-04-14T07:03:05.551597872Z","level":"INFO","msg":"filestream: request sent","status":"200 OK"}

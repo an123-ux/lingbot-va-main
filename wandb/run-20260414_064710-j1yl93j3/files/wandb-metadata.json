@@ -1,0 +1,42 @@
+{
+  "os": "Linux-3.10.0-1160.el7.x86_64-x86_64-with-glibc2.31",
+  "python": "CPython 3.10.20",
+  "startedAt": "2026-04-14T06:47:10.571365Z",
+  "args": [
+    "--config-name",
+    "robotwin_train"
+  ],
+  "program": "-m wan_va.train",
+  "git": {
+    "remote": "https://github.com/an123-ux/lingbot-va-main.git",
+    "commit": "0cad60e5ab76d7fb7883514d6b4028a03014824a"
+  },
+  "email": "3224904795@qq.com",
+  "root": "/shengqiran/axx/lingbot-va-main",
+  "host": "9nvspp592t4l-0",
+  "executable": "/root/miniconda3/envs/axx/bin/python",
+  "cpu_count": 64,
+  "cpu_count_logical": 128,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "1007792570368",
+      "used": "296715321344"
+    }
+  },
+  "memory": {
+    "total": "1081632464896"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere",
+      "uuid": "GPU-d2877fe4-641c-fe64-2a74-8abca47c292f"
+    }
+  ],
+  "cudaVersion": "12.4",
+  "writerId": "uhb988111bl08swuemlik25xu6ceo0gt"
+}

@@ -1,0 +1,137 @@
+2026-04-14 06:47:12,426 - root - INFO - WandB logging enabled
+2026-04-14 06:47:12,426 - root - INFO - Loading models...
+2026-04-14 06:47:12,427 - root - INFO - Loading transformer...
+Loading checkpoint shards: 100%|██████████| 3/3 [01:30<00:00, 30.18s/it]
+Some weights of the model checkpoint at /shengqiran/axx/lingbot-va-main/lingbot-va-base/transformer were not used when initializing WanTransformer3DModel:
+ ['patch_embedding.weight, patch_embedding.bias']
+2026-04-14 06:48:43,103 - root - INFO - Setting up activation checkpointing ...
+2026-04-14 06:48:43,105 - root - INFO - Setting up FSDP...
+/root/miniconda3/envs/axx/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4876: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  warnings.warn(  # warn only once
+2026-04-14 06:48:47,278 - root - INFO - Setting up datasets...
+multiprocessing.pool.RemoteTraceback:
+"""
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/lerobot_dataset.py", line 94, in __init__
+    self.load_metadata()
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/lerobot_dataset.py", line 107, in load_metadata
+    self.episodes = load_episodes(self.root)
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 220, in load_episodes
+    episodes = load_jsonlines(local_dir / EPISODES_PATH)
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 156, in load_jsonlines
+    with jsonlines.open(fpath, "r") as reader:
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/jsonlines/jsonlines.py", line 643, in open
+    fp = builtins.open(file, mode=mode + "t", encoding=encoding)
+FileNotFoundError: [Errno 2] No such file or directory: '/shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/place_burger_fries-demo_clean_collect_200-50/meta/episodes.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 35, in construct_lerobot
+    return LatentLeRobotDataset(
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 128, in __init__
+    self.meta = LeRobotDatasetMetadata(
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/lerobot_dataset.py", line 97, in __init__
+    self.revision = get_safe_version(self.repo_id, self.revision)
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 326, in get_safe_version
+    hub_versions = get_repo_versions(repo_id)
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 308, in get_repo_versions
+    repo_refs = api.list_repo_refs(repo_id, repo_type="dataset")
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 129, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/place_burger_fries-demo_clean_collect_200-50'. Use `repo_type` argument if needed.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 552, in <module>
+    main()
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 547, in main
+    run(args)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 526, in run
+    trainer = Trainer(config)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 121, in __init__
+    train_dataset = MultiLatentLeRobotDataset(config=config)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 76, in __init__
+    self._datasets = construct_lerobot_multi_processor(config,
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 51, in construct_lerobot_multi_processor
+    datasets_out_lst = pool.map(construct_func, repo_list)
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 774, in get
+    raise self._value
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/place_burger_fries-demo_clean_collect_200-50'. Use `repo_type` argument if needed.
+[rank0]: multiprocessing.pool.RemoteTraceback:
+[rank0]: """
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/lerobot_dataset.py", line 94, in __init__
+[rank0]:     self.load_metadata()
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/lerobot_dataset.py", line 107, in load_metadata
+[rank0]:     self.episodes = load_episodes(self.root)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 220, in load_episodes
+[rank0]:     episodes = load_jsonlines(local_dir / EPISODES_PATH)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 156, in load_jsonlines
+[rank0]:     with jsonlines.open(fpath, "r") as reader:
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/jsonlines/jsonlines.py", line 643, in open
+[rank0]:     fp = builtins.open(file, mode=mode + "t", encoding=encoding)
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/place_burger_fries-demo_clean_collect_200-50/meta/episodes.jsonl'
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 125, in worker
+[rank0]:     result = (True, func(*args, **kwds))
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 48, in mapstar
+[rank0]:     return list(map(*args))
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 35, in construct_lerobot
+[rank0]:     return LatentLeRobotDataset(
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 128, in __init__
+[rank0]:     self.meta = LeRobotDatasetMetadata(
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/lerobot_dataset.py", line 97, in __init__
+[rank0]:     self.revision = get_safe_version(self.repo_id, self.revision)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 326, in get_safe_version
+[rank0]:     hub_versions = get_repo_versions(repo_id)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/lerobot/datasets/utils.py", line 308, in get_repo_versions
+[rank0]:     repo_refs = api.list_repo_refs(repo_id, repo_type="dataset")
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+[rank0]:     validate_repo_id(arg_value)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 129, in validate_repo_id
+[rank0]:     raise HFValidationError(
+[rank0]: huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/place_burger_fries-demo_clean_collect_200-50'. Use `repo_type` argument if needed.
+[rank0]: """
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+[rank0]:     return _run_code(code, main_globals, None,
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 86, in _run_code
+[rank0]:     exec(code, run_globals)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 552, in <module>
+[rank0]:     main()
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 547, in main
+[rank0]:     run(args)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 526, in run
+[rank0]:     trainer = Trainer(config)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 121, in __init__
+[rank0]:     train_dataset = MultiLatentLeRobotDataset(config=config)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 76, in __init__
+[rank0]:     self._datasets = construct_lerobot_multi_processor(config,
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 51, in construct_lerobot_multi_processor
+[rank0]:     datasets_out_lst = pool.map(construct_func, repo_list)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 367, in map
+[rank0]:     return self._map_async(func, iterable, mapstar, chunksize).get()
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 774, in get
+[rank0]:     raise self._value
+[rank0]: huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/place_burger_fries-demo_clean_collect_200-50'. Use `repo_type` argument if needed.

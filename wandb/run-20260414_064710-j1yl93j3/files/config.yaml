@@ -1,0 +1,274 @@
+__name__:
+    value: 'Config: VA robotwin'
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            uhb988111bl08swuemlik25xu6ceo0gt:
+                args:
+                    - --config-name
+                    - robotwin_train
+                cpu_count: 64
+                cpu_count_logical: 128
+                cudaVersion: "12.4"
+                disk:
+                    /:
+                        total: "1007792570368"
+                        used: "296715321344"
+                email: 3224904795@qq.com
+                executable: /root/miniconda3/envs/axx/bin/python
+                git:
+                    commit: 0cad60e5ab76d7fb7883514d6b4028a03014824a
+                    remote: https://github.com/an123-ux/lingbot-va-main.git
+                gpu: NVIDIA A100-SXM4-80GB
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 6912
+                      memoryTotal: "85899345920"
+                      name: NVIDIA A100-SXM4-80GB
+                      uuid: GPU-d2877fe4-641c-fe64-2a74-8abca47c292f
+                host: 9nvspp592t4l-0
+                memory:
+                    total: "1081632464896"
+                os: Linux-3.10.0-1160.el7.x86_64-x86_64-with-glibc2.31
+                program: -m wan_va.train
+                python: CPython 3.10.20
+                root: /shengqiran/axx/lingbot-va-main
+                startedAt: "2026-04-14T06:47:10.571365Z"
+                writerId: uhb988111bl08swuemlik25xu6ceo0gt
+        m: []
+        python_version: 3.10.20
+        t:
+            "1":
+                - 1
+                - 5
+                - 11
+                - 41
+                - 49
+                - 51
+                - 53
+                - 71
+                - 83
+            "2":
+                - 1
+                - 5
+                - 11
+                - 41
+                - 49
+                - 51
+                - 53
+                - 71
+                - 83
+            "3":
+                - 13
+                - 16
+            "4": 3.10.20
+            "5": 0.25.1
+            "6": 4.55.2
+            "12": 0.25.1
+            "13": linux-x86_64
+action_dim:
+    value: 30
+action_guidance_scale:
+    value: 1
+action_norm_method:
+    value: quantiles
+action_num_inference_steps:
+    value: 50
+action_per_frame:
+    value: 16
+action_snr_shift:
+    value: 1
+attn_window:
+    value: 72
+batch_size:
+    value: 1
+beta1:
+    value: 0.9
+beta2:
+    value: 0.95
+cfg_prob:
+    value: 0.1
+dataset_path:
+    value: /shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50
+empty_emb_path:
+    value: /shengqiran/axx/lingbot-va-main/data/lerobot_robotwin_eef_clean_50/empty_emb.pt
+enable_offload:
+    value: true
+enable_wandb:
+    value: true
+env_type:
+    value: robotwin_tshape
+frame_chunk_size:
+    value: 2
+gc_interval:
+    value: 50
+gradient_accumulation_steps:
+    value: 1
+guidance_scale:
+    value: 5
+height:
+    value: 256
+host:
+    value: 0.0.0.0
+infer_mode:
+    value: server
+inverse_used_action_channel_ids:
+    value:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 16
+        - 7
+        - 15
+learning_rate:
+    value: 1e-05
+load_worker:
+    value: 16
+local_rank:
+    value: 0
+norm_stat:
+    value:
+        q01:
+            - -0.06172713458538055
+            - -3.6716461181640625e-05
+            - -0.08783501386642456
+            - -1
+            - -1
+            - -1
+            - -1
+            - -0.3547105032205582
+            - -1.3113021850585938e-06
+            - -0.11975435614585876
+            - -1
+            - -1
+            - -1
+            - -1
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+        q99:
+            - 0.3462600058317184
+            - 0.39966784834861746
+            - 0.14745532035827624
+            - 1
+            - 1
+            - 1
+            - 1
+            - 0.034201726913452024
+            - 0.39142737388610793
+            - 0.1792279863357542
+            - 1
+            - 1
+            - 1
+            - 1
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 0
+            - 1
+            - 1
+num_inference_steps:
+    value: 25
+num_steps:
+    value: 50000
+obs_cam_keys:
+    value:
+        - observation.images.cam_high
+        - observation.images.cam_left_wrist
+        - observation.images.cam_right_wrist
+param_dtype:
+    value: torch.bfloat16
+patch_size:
+    value:
+        - 1
+        - 2
+        - 2
+port:
+    value: 29536
+rank:
+    value: 0
+save_interval:
+    value: 1000
+save_root:
+    value: /shengqiran/axx/lingbot-va-main/train_out
+snr_shift:
+    value: 5
+used_action_channel_ids:
+    value:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 28
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
+        - 13
+        - 29
+video_exec_step:
+    value: -1
+wan22_pretrained_model_name_or_path:
+    value: /shengqiran/axx/lingbot-va-main/lingbot-va-base
+warmup_steps:
+    value: 10
+weight_decay:
+    value: 0.1
+width:
+    value: 320
+world_size:
+    value: 1

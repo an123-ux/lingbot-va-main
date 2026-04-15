@@ -1,8 +1,9 @@
 # Copyright 2024-2025 The Robbyant Team Authors. All rights reserved.
 from lerobot.datasets.lerobot_dataset import LeRobotDataset, LeRobotDatasetMetadata
-from lerobot.datasets.utils import get_episode_data_index
+from lerobot.datasets.utils import get_episode_data_index, get_safe_version
 from lerobot.datasets.compute_stats import aggregate_stats, compute_episode_stats
 import numpy as np
+import packaging
 from pathlib import Path
 from collections.abc import Callable
 import os
@@ -132,10 +133,17 @@ class LatentLeRobotDataset(LeRobotDataset):
             episodes_stats = [self.meta.episodes_stats[ep_idx] for ep_idx in self.episodes]
             self.stats = aggregate_stats(episodes_stats)
         
+        download_videos = False
         try:
             assert all((self.root / fpath).is_file() for fpath in self.get_episodes_file_paths())
             self.hf_dataset = self.load_hf_dataset()
-        except (AssertionError, FileNotFoundError, NotADirectoryError):
+        except (AssertionError, FileNotFoundError, NotADirectoryError) as exc:
+            # Local absolute-path datasets should not fall back to HF repo APIs.
+            if os.path.isabs(str(self.repo_id)):
+                raise FileNotFoundError(
+                    f"Incomplete local dataset at {self.root}. "
+                    "Please ensure meta files and referenced episode parquet files are present."
+                ) from exc
             self.revision = get_safe_version(self.repo_id, self.revision)
             self.download_episodes(download_videos)
             self.hf_dataset = self.load_hf_dataset()

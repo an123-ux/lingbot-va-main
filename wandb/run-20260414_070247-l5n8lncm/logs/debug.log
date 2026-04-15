@@ -17,3 +17,5 @@ config: {'__name__': 'Config: VA robotwin', 'host': '0.0.0.0', 'port': 29536, 'p
 2026-04-14 07:02:49,977 INFO    MainThread:20013 [wandb_run.py:_redirect():2442] Wrapping output streams.
 2026-04-14 07:02:49,980 INFO    MainThread:20013 [wandb_run.py:_redirect():2465] Redirects installed.
 2026-04-14 07:02:49,982 INFO    MainThread:20013 [wandb_init.py:init():1082] run started, returning control to user process
+2026-04-14 07:04:39,360 INFO    wandb-AsyncioManager-main:20013 [service_client.py:_forward_responses():134] Reached EOF.
+2026-04-14 07:04:39,360 INFO    wandb-AsyncioManager-main:20013 [mailbox.py:close():155] Closing mailbox, abandoning 1 handles.

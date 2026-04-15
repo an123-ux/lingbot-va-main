@@ -1,4 +1,101 @@
 2026-04-14 07:02:49,982 - root - INFO - WandB logging enabled
 2026-04-14 07:02:49,983 - root - INFO - Loading models...
 2026-04-14 07:02:49,983 - root - INFO - Loading transformer...
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 3/3 [01:32<00:00, 30.72s/it]
+Some weights of the model checkpoint at /shengqiran/axx/lingbot-va-main/lingbot-va-base/transformer were not used when initializing WanTransformer3DModel:
+ ['patch_embedding.bias, patch_embedding.weight']
+2026-04-14 07:04:22,312 - root - INFO - Setting up activation checkpointing ...
+2026-04-14 07:04:22,315 - root - INFO - Setting up FSDP...
+/root/miniconda3/envs/axx/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4876: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  warnings.warn(  # warn only once
+2026-04-14 07:04:26,679 - root - INFO - Setting up datasets...
+multiprocessing.pool.RemoteTraceback:
+"""
+Traceback (most recent call last):
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 136, in __init__
+    assert all((self.root / fpath).is_file() for fpath in self.get_episodes_file_paths())
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 35, in construct_lerobot
+    return LatentLeRobotDataset(
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 139, in __init__
+    self.revision = get_safe_version(self.repo_id, self.revision)
+NameError: name 'get_safe_version' is not defined
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 552, in <module>
+    main()
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 547, in main
+    run(args)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 526, in run
+    trainer = Trainer(config)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 121, in __init__
+    train_dataset = MultiLatentLeRobotDataset(config=config)
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 76, in __init__
+    self._datasets = construct_lerobot_multi_processor(config,
+  File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 51, in construct_lerobot_multi_processor
+    datasets_out_lst = pool.map(construct_func, repo_list)
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+  File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 774, in get
+    raise self._value
+NameError: name 'get_safe_version' is not defined
+[rank0]: multiprocessing.pool.RemoteTraceback:
+[rank0]: """
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 136, in __init__
+[rank0]:     assert all((self.root / fpath).is_file() for fpath in self.get_episodes_file_paths())
+[rank0]: AssertionError
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 125, in worker
+[rank0]:     result = (True, func(*args, **kwds))
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 48, in mapstar
+[rank0]:     return list(map(*args))
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 35, in construct_lerobot
+[rank0]:     return LatentLeRobotDataset(
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 139, in __init__
+[rank0]:     self.revision = get_safe_version(self.repo_id, self.revision)
+[rank0]: NameError: name 'get_safe_version' is not defined
+[rank0]: """
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+[rank0]:     return _run_code(code, main_globals, None,
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/runpy.py", line 86, in _run_code
+[rank0]:     exec(code, run_globals)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 552, in <module>
+[rank0]:     main()
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 547, in main
+[rank0]:     run(args)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 526, in run
+[rank0]:     trainer = Trainer(config)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/train.py", line 121, in __init__
+[rank0]:     train_dataset = MultiLatentLeRobotDataset(config=config)
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 76, in __init__
+[rank0]:     self._datasets = construct_lerobot_multi_processor(config,
+[rank0]:   File "/shengqiran/axx/lingbot-va-main/wan_va/dataset/lerobot_latent_dataset.py", line 51, in construct_lerobot_multi_processor
+[rank0]:     datasets_out_lst = pool.map(construct_func, repo_list)
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 367, in map
+[rank0]:     return self._map_async(func, iterable, mapstar, chunksize).get()
+[rank0]:   File "/root/miniconda3/envs/axx/lib/python3.10/multiprocessing/pool.py", line 774, in get
+[rank0]:     raise self._value
+[rank0]: NameError: name 'get_safe_version' is not defined

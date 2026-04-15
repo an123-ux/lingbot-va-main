@@ -4,3 +4,5 @@ results/
 visualization/
 assets/
 data/
+wandb/
+train_out/

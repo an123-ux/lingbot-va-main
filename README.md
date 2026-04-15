@@ -338,6 +338,13 @@ The latent file naming convention `episode_{index}_{start_frame}_{end_frame}.pth
 
 ### Training
 
+
+ulimit -c 0
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+
 ```bash
 NGPU=8 bash script/run_va_posttrain.sh
 ```

@@ -164,6 +164,8 @@ bash script/_install.sh
 bash script/_download_assets.sh
 ```
 
+更新软连接：ln -sfn /shengqiran/axx/lingbot-va-main/train_out/checkpoints/checkpoint_step_XXXX/transformer /shengqiran/axx/lingbot-va-main/lingbot-va-runtime/transformer
+
  **Deploying the Inference Server**
 ```bash
 # single GPU

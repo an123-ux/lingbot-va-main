@@ -1,0 +1,66 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+    {
+      "name": "Train Debug (1 GPU, recommended)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/wan_va/train.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "args": [
+        "--config-name",
+        "robotwin_debug_train",
+        "--save-root",
+        "${workspaceFolder}/train_out/debug"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "RANK": "0",
+        "LOCAL_RANK": "0",
+        "WORLD_SIZE": "1",
+        "MASTER_ADDR": "127.0.0.1",
+        "MASTER_PORT": "29541",
+        "TOKENIZERS_PARALLELISM": "false",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      }
+    },
+    {
+      "name": "Train Debug (torchrun, multi-GPU)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "torch.distributed.run",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "subProcess": true,
+      "args": [
+        "--nproc_per_node=2",
+        "--master_port",
+        "29542",
+        "--tee",
+        "3",
+        "${workspaceFolder}/wan_va/train.py",
+        "--config-name",
+        "robotwin_debug_train",
+        "--save-root",
+        "${workspaceFolder}/train_out/debug_multi"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}",
+        "TOKENIZERS_PARALLELISM": "false",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "TORCH_DISTRIBUTED_DEBUG": "DETAIL"
+      }
+    }
+  ]
+}

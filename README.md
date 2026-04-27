@@ -182,7 +182,7 @@ export VK_ICD_FILENAMES=/root/miniconda3/envs/axx/lib/python3.10/site-packages/s
 ```bash
 # single GPU
 task_name="handover_mic";
-save_root="/shengqiran/axx/lingbot-va-main/results/0427";
+save_root="/shengqiran/axx/lingbot-va-main/results/0427—1";
 bash evaluation/robotwin/launch_client.sh ${save_root} ${task_name}
 
 # multi-GPU

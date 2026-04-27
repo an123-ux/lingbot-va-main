@@ -9,15 +9,15 @@ va_robotwin_cfg.update(va_shared_cfg)
 va_robotwin_cfg.wan22_pretrained_model_name_or_path = "/shengqiran/axx/lingbot-va-main/lingbot-va-runtime"
 
 # ACI switch
-va_robotwin_cfg.aci_enabled = False
+va_robotwin_cfg.aci_enabled = True
 
 # EMA smoothing
 va_robotwin_cfg.aci_ema_alpha = 0.2
 
 # Temporary thresholds; later calibrate from logs
-va_robotwin_cfg.aci_res_q75 = 0.03
-va_robotwin_cfg.aci_res_q90 = 0.06
-va_robotwin_cfg.aci_res_q97 = 0.10
+va_robotwin_cfg.aci_res_q75 = 0.22679968415107735
+va_robotwin_cfg.aci_res_q90 = 0.2632254775539745
+va_robotwin_cfg.aci_res_q97 = 0.28466709323310857
 
 va_robotwin_cfg.attn_window = 72
 va_robotwin_cfg.frame_chunk_size = 2

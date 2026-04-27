@@ -1,0 +1,60 @@
+[ACI] residual=0.279303, ema_residual=0.279303, residual_log=visualization/real/Use one hand to grab the white and teal sound microphone and pass it._20260427_101411/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.27930280566215515, "ema_residual": 0.27930280566215515}
+{"frame_st_id": 2, "residual": 0.14165304601192474, "ema_residual": 0.2517728537321091}
+{"frame_st_id": 4, "residual": 0.13351066410541534, "ema_residual": 0.2281204158067704}
+{"frame_st_id": 6, "residual": 0.11263880133628845, "ema_residual": 0.205024092912674}
+{"frame_st_id": 8, "residual": 0.1337631344795227, "ema_residual": 0.19077190122604376}
+{"frame_st_id": 10, "residual": 0.20960915088653564, "ema_residual": 0.19453935115814217}
+{"frame_st_id": 12, "residual": 0.21948517858982086, "ema_residual": 0.1995285166444779}
+[ACI] residual=0.304926, ema_residual=0.304926, residual_log=visualization/real/Grasp the microphone with black tip and white body and pass it across._20260427_101859/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.30492568016052246, "ema_residual": 0.30492568016052246}
+{"frame_st_id": 2, "residual": 0.15585759282112122, "ema_residual": 0.2751120626926422}
+{"frame_st_id": 4, "residual": 0.1335655152797699, "ema_residual": 0.24680275321006775}
+{"frame_st_id": 6, "residual": 0.12704141438007355, "ema_residual": 0.22285048544406894}
+{"frame_st_id": 8, "residual": 0.15027540922164917, "ema_residual": 0.208335470199585}
+{"frame_st_id": 10, "residual": 0.21268689632415771, "ema_residual": 0.20920575542449954}
+{"frame_st_id": 12, "residual": 0.18402409553527832, "ema_residual": 0.2041694234466553}
+[ACI] residual=0.276571, ema_residual=0.276571, residual_log=visualization/real/Hold the handheld microphone and shift it to the other arm._20260427_102332/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.2765709161758423, "ema_residual": 0.2765709161758423}
+{"frame_st_id": 2, "residual": 0.1396433264017105, "ema_residual": 0.24918539822101593}
+{"frame_st_id": 4, "residual": 0.13044913113117218, "ema_residual": 0.2254381448030472}
+{"frame_st_id": 6, "residual": 0.10086872428655624, "ema_residual": 0.20052426069974902}
+{"frame_st_id": 8, "residual": 0.17350591719150543, "ema_residual": 0.1951205919981003}
+{"frame_st_id": 10, "residual": 0.2466084361076355, "ema_residual": 0.20541816082000736}
+{"frame_st_id": 12, "residual": 0.1714053601026535, "ema_residual": 0.1986156006765366}
+{"frame_st_id": 14, "residual": 0.6358755230903625, "ema_residual": 0.2860675851593018}
+[ACI] residual=0.314046, ema_residual=0.314046, residual_log=visualization/real/Pick up the microphone for recording sound and move it to the opposite side_20260427_102847/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.31404605507850647, "ema_residual": 0.31404605507850647}
+{"frame_st_id": 2, "residual": 0.12293849140405655, "ema_residual": 0.2758245423436165}
+{"frame_st_id": 4, "residual": 0.12042132765054703, "ema_residual": 0.24474389940500257}
+{"frame_st_id": 6, "residual": 0.11052820086479187, "ema_residual": 0.21790075969696046}
+{"frame_st_id": 8, "residual": 0.11861496418714523, "ema_residual": 0.19804360059499743}
+{"frame_st_id": 10, "residual": 0.1645086258649826, "ema_residual": 0.1913366056489945}
+{"frame_st_id": 12, "residual": 0.18637700378894806, "ema_residual": 0.19034468527698523}
+{"frame_st_id": 14, "residual": 0.6324482560157776, "ema_residual": 0.2787653994247437}
+[ACI] residual=0.136495, ema_residual=0.272316, residual_log=visualization/real/Secure the microphone with textured metal head from the table and transfer it._20260427_103413/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.3062717914581299, "ema_residual": 0.3062717914581299}
+{"frame_st_id": 2, "residual": 0.13649527728557587, "ema_residual": 0.2723164886236191}
+{"frame_st_id": 4, "residual": 0.1293104737997055, "ema_residual": 0.24371528565883643}
+{"frame_st_id": 6, "residual": 0.11991533637046814, "ema_residual": 0.2189552958011628}
+{"frame_st_id": 8, "residual": 0.14759790897369385, "ema_residual": 0.20468381843566902}
+{"frame_st_id": 10, "residual": 0.2350405752658844, "ema_residual": 0.2107551698017121}
+{"frame_st_id": 12, "residual": 0.17190806567668915, "ema_residual": 0.20298574897670751}
+{"frame_st_id": 14, "residual": 0.5908293724060059, "ema_residual": 0.2805544736625672}
+[ACI] residual=0.138913, ema_residual=0.243180, residual_log=visualization/real/Secure the microphone with white rounded head from the table and transfer it._20260427_103925/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.30411413311958313, "ema_residual": 0.30411413311958313}
+{"frame_st_id": 2, "residual": 0.12977637350559235, "ema_residual": 0.269246581196785}
+{"frame_st_id": 4, "residual": 0.13891318440437317, "ema_residual": 0.24317990183830268}
+{"frame_st_id": 6, "residual": 0.1015055924654007, "ema_residual": 0.21484503996372228}
+{"frame_st_id": 8, "residual": 0.14603371918201447, "ema_residual": 0.20108277580738074}
+{"frame_st_id": 10, "residual": 0.19632002711296082, "ema_residual": 0.20013022606849679}
+{"frame_st_id": 12, "residual": 0.16548532247543335, "ema_residual": 0.19320124534988412}
+{"frame_st_id": 14, "residual": 0.7249699831008911, "ema_residual": 0.2995549929000855}
+[ACI] residual=0.303088, ema_residual=0.303088, residual_log=visualization/real/Reach for the smooth plastic microphone handle and move it to the other hand._20260427_104441/aci_residuals.jsonl
+{"frame_st_id": 0, "residual": 0.30308762192726135, "ema_residual": 0.30308762192726135}
+{"frame_st_id": 2, "residual": 0.12767013907432556, "ema_residual": 0.2680041253566742}
+{"frame_st_id": 4, "residual": 0.13354453444480896, "ema_residual": 0.24111220717430118}
+{"frame_st_id": 6, "residual": 0.11255469173192978, "ema_residual": 0.2154007040858269}
+{"frame_st_id": 8, "residual": 0.14259840548038483, "ema_residual": 0.2008402443647385}
+{"frame_st_id": 10, "residual": 0.1979152262210846, "ema_residual": 0.2002552407360077}
+{"frame_st_id": 12, "residual": 0.19654783606529236, "ema_residual": 0.19951375980186464}

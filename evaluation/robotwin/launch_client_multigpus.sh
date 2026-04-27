@@ -1,6 +1,29 @@
 #!/bin/bash
 export LD_LIBRARY_PATH=/usr/lib64:/usr/lib:$LD_LIBRARY_PATH
 
+# Ensure SAPIEN can find EGL/Vulkan ICD JSON files in conda env.
+# Do not import sapien here because that import itself requires these vars.
+conda_prefix="${CONDA_PREFIX:-}"
+if [[ -z "$conda_prefix" ]]; then
+  conda_prefix="$(python -c 'import sys; print(sys.prefix)' 2>/dev/null | tail -n 1)"
+fi
+py_mm="$(python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")' 2>/dev/null | tail -n 1)"
+if [[ -n "$conda_prefix" ]]; then
+  for py_ver_dir in "$conda_prefix"/lib/python"$py_mm"/site-packages/sapien/vulkan_library "$conda_prefix"/lib/python*/site-packages/sapien/vulkan_library; do
+    if [[ -d "$py_ver_dir" ]]; then
+      if [[ -f "$py_ver_dir/10_nvidia.json" ]]; then
+        export __EGL_VENDOR_LIBRARY_FILENAMES="$py_ver_dir/10_nvidia.json"
+      fi
+      if [[ -f "$py_ver_dir/nvidia_icd.json" ]]; then
+        export VK_ICD_FILENAMES="$py_ver_dir/nvidia_icd.json"
+      fi
+      break
+    fi
+  done
+fi
+
+export PYTHONUNBUFFERED=1
+
 
 save_root=${1:-'./results'}
 
@@ -36,7 +59,7 @@ read -r -a task_names <<< "${task_groups[$task_list_id]}"
 echo "task_list_id=$task_list_id"
 printf 'task_names (%d): %s\n' "${#task_names[@]}" "${task_names[*]}"
 
-log_dir="./logs"
+log_dir="./logs/0417"
 mkdir -p "$log_dir"
 
 echo -e "\033[32mLaunching ${#task_names[@]} tasks. GPUs assigned by mod ${num_gpus}, ports starting from ${start_port} incrementing.\033[0m"
@@ -58,7 +81,7 @@ for i in "${!task_names[@]}"; do
     echo -e "\033[33m[Task $i] Task: ${task_name}, GPU: ${gpu_id}, PORT: ${port}, Log: ${log_file}\033[0m"
 
     PYTHONWARNINGS=ignore::UserWarning \
-    XLA_PYTHON_CLIENT_MEM_FRACTION=0.9 python -m evaluation.robotwin.eval_polict_client_openpi --config policy/$policy_name/deploy_policy.yml \
+    XLA_PYTHON_CLIENT_MEM_FRACTION=0.9 python -u -m evaluation.robotwin.eval_polict_client_openpi --config policy/$policy_name/deploy_policy.yml \
         --overrides \
         --task_name ${task_name} \
         --task_config ${task_config} \

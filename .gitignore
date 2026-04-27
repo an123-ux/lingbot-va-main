@@ -6,3 +6,4 @@ assets/
 data/
 wandb/
 train_out/
+logs/

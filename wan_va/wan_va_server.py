@@ -1,5 +1,5 @@
-# Copyright 2024-2025 The Robbyant Team Authors. All rights reserved.
 import argparse
+import json
 import os
 import sys
 import time
@@ -37,6 +37,92 @@ from utils import (
     save_async,
 )
 
+from dataclasses import dataclass
+@dataclass
+class ACIBudget:
+    mode: str
+    video_inference_steps: int
+    action_inference_steps: int
+    video_exec_step: int
+    commit_len: int
+
+
+class ACIController:
+    def __init__(self, job_config):
+        self.enabled = getattr(job_config, "aci_enabled", True)
+        
+        # 这些阈值第一版可以先写到 config，也可以先用默认值。
+        self.res_q75 = getattr(job_config, "aci_res_q75", 0.03)
+        self.res_q90 = getattr(job_config, "aci_res_q90", 0.06)
+        self.res_q97 = getattr(job_config, "aci_res_q97", 0.10)
+
+        self.ema_alpha = getattr(job_config, "aci_ema_alpha", 0.2)
+        self.ema_residual = None
+
+        # 默认预算来自原始 config，保证不启用 ACI 时行为一致。
+        self.default_video_steps = job_config.num_inference_steps
+        self.default_action_steps = job_config.action_num_inference_steps
+        self.default_video_exec_step = job_config.video_exec_step
+        self.default_commit_len = job_config.frame_chunk_size
+
+    def update_residual(self, residual):
+        residual = float(residual)
+        if self.ema_residual is None:
+            self.ema_residual = residual
+        else:
+            self.ema_residual = (
+                self.ema_alpha * residual
+                + (1.0 - self.ema_alpha) * self.ema_residual
+            )
+        return self.ema_residual
+
+    def select_budget(self):
+        if not self.enabled or self.ema_residual is None:
+            return ACIBudget(
+                mode="default",
+                video_inference_steps=self.default_video_steps,
+                action_inference_steps=self.default_action_steps,
+                video_exec_step=self.default_video_exec_step,
+                commit_len=self.default_commit_len,
+            )
+
+        r = self.ema_residual
+
+        if r >= self.res_q97:
+            return ACIBudget(
+                mode="recovery",
+                video_inference_steps=max(self.default_video_steps, 8),
+                action_inference_steps=max(self.default_action_steps, 16),
+                video_exec_step=-1,      # 尽量完整 video denoise
+                commit_len=1,
+            )
+
+        if r >= self.res_q90:
+            return ACIBudget(
+                mode="cautious",
+                video_inference_steps=max(self.default_video_steps, 6),
+                action_inference_steps=max(self.default_action_steps, 12),
+                video_exec_step=-1,
+                commit_len=1,
+            )
+
+        if r >= self.res_q75:
+            return ACIBudget(
+                mode="normal",
+                video_inference_steps=self.default_video_steps,
+                action_inference_steps=self.default_action_steps,
+                video_exec_step=self.default_video_exec_step,
+                commit_len=max(1, self.default_commit_len // 2),
+            )
+
+        return ACIBudget(
+            mode="fast",
+            video_inference_steps=max(1, self.default_video_steps // 2),
+            action_inference_steps=max(4, self.default_action_steps // 2),
+            video_exec_step=max(1, self.default_video_exec_step)
+                if self.default_video_exec_step != -1 else 2,
+            commit_len=self.default_commit_len,
+        )
 
 class VA_Server:
 
@@ -373,6 +459,30 @@ class VA_Server:
         video_latent = torch.cat(mu_norm.split(1, dim=0), dim=-1)
         return video_latent.to(self.device)
 
+    @torch.no_grad()
+    def _compute_prediction_residual(self, real_latents):
+        """
+        real_latents: encoded real observation chunk, shape [B, C, F, H, W]
+        self.last_pred_latents: previous predicted latent chunk, shape [B, C, F, H, W]
+        """
+        if self.last_pred_latents is None or real_latents is None:
+            return None
+
+        pred = self.last_pred_latents.detach().to(real_latents.device).float()
+        real = real_latents.detach().float()
+
+        f = min(pred.shape[2], real.shape[2])
+        if f <= 0:
+            return None
+
+        # 对齐最后收到的真实观测与上一次预测的前 f 帧。
+        pred_cmp = pred[:, :, :f]
+        real_cmp = real[:, :, -f:]
+
+        denom = real_cmp.pow(2).mean().clamp_min(1e-6)
+        residual = (pred_cmp - real_cmp).pow(2).mean() / denom
+        return residual
+
     def _reset(self, prompt=None):
         logger.info('Reset.')
         self.use_cfg = (self.job_config.guidance_scale > 1) or (self.job_config.action_guidance_scale > 1)
@@ -439,7 +549,16 @@ class VA_Server:
         os.makedirs(self.exp_save_root, exist_ok=True)
         torch.cuda.empty_cache()
 
-    def _infer(self, obs, frame_st_id=0):
+        self.aci_controller = ACIController(self.job_config)
+        self.last_pred_latents = None
+        self.last_aci_budget = None
+        self.last_aci_residual = None
+        self.aci_residual_log_path = os.path.join(
+            self.exp_save_root,
+            "aci_residuals.jsonl",
+        )
+
+    def _infer(self, obs, frame_st_id=0, budget=None):
         frame_chunk_size = self.job_config.frame_chunk_size
         if frame_st_id == 0:
             init_latent = self._encode_obs(obs)
@@ -460,9 +579,30 @@ class VA_Server:
                               device=self.device,
                               dtype=self.dtype)
 
-        video_inference_step = self.job_config.num_inference_steps
-        action_inference_step = self.job_config.action_num_inference_steps
-        video_step = self.job_config.video_exec_step
+        # video_inference_step = self.job_config.num_inference_steps
+        # action_inference_step = self.job_config.action_num_inference_steps
+        # video_step = self.job_config.video_exec_step
+        if budget is None:
+            budget = ACIBudget(
+                mode="default",
+                video_inference_steps=self.job_config.num_inference_steps,
+                action_inference_steps=self.job_config.action_num_inference_steps,
+                video_exec_step=self.job_config.video_exec_step,
+                commit_len=self.job_config.frame_chunk_size,
+            )
+
+        video_inference_step = budget.video_inference_steps
+        action_inference_step = budget.action_inference_steps
+        video_step = budget.video_exec_step
+        self.last_aci_budget = budget
+
+        logger.info(
+            f"[ACI] mode={budget.mode}, "
+            f"video_steps={video_inference_step}, "
+            f"action_steps={action_inference_step}, "
+            f"video_exec_step={video_step}, "
+            f"commit_len={budget.commit_len}"
+        )
 
         self.scheduler.set_timesteps(video_inference_step)
         self.action_scheduler.set_timesteps(action_inference_step)
@@ -561,6 +701,8 @@ class VA_Server:
 
         actions[:, ~self.action_mask] *= 0
 
+        self.last_pred_latents = latents.detach()
+
         save_async(latents, os.path.join(self.exp_save_root, f'latents_{frame_st_id}.pt'))
         save_async(actions, os.path.join(self.exp_save_root, f'actions_{frame_st_id}.pt'))
 
@@ -568,20 +710,59 @@ class VA_Server:
         torch.cuda.empty_cache()
         return actions, latents
 
+    # def _compute_kv_cache(self, obs):
+    #     ### optional async save obs for debug
+    #     self.transformer.clear_pred_cache(self.cache_name)
+    #     save_async(obs['obs'], os.path.join(self.exp_save_root, f'obs_data_{self.frame_st_id}.pt'))
+    #     latent_model_input = self._encode_obs(obs)
+    #     if self.frame_st_id == 0:
+    #         latent_model_input = torch.cat(
+    #             [self.init_latent, latent_model_input],
+    #             dim=2) if latent_model_input is not None else self.init_latent
+
     def _compute_kv_cache(self, obs):
-        ### optional async save obs for debug
         self.transformer.clear_pred_cache(self.cache_name)
         save_async(obs['obs'], os.path.join(self.exp_save_root, f'obs_data_{self.frame_st_id}.pt'))
-        latent_model_input = self._encode_obs(obs)
+
+        raw_real_latent = self._encode_obs(obs)
+
+        residual = self._compute_prediction_residual(raw_real_latent)
+        if residual is not None:
+            residual_value = float(residual)
+            self.last_aci_residual = self.aci_controller.update_residual(residual)
+            ema_value = float(self.last_aci_residual)
+
+            with open(self.aci_residual_log_path, "a", encoding="utf-8") as f:
+                f.write(
+                    json.dumps(
+                        {
+                            "frame_st_id": int(self.frame_st_id),
+                            "residual": residual_value,
+                            "ema_residual": ema_value,
+                        }
+                    )
+                    + "\n"
+                )
+
+            logger.info(
+                f"[ACI] residual={residual_value:.6f}, "
+                f"ema_residual={ema_value:.6f}, "
+                f"residual_log={self.aci_residual_log_path}"
+            )
+
+        latent_model_input = raw_real_latent
         if self.frame_st_id == 0:
             latent_model_input = torch.cat(
                 [self.init_latent, latent_model_input],
-                dim=2) if latent_model_input is not None else self.init_latent
+                dim=2
+            ) if latent_model_input is not None else self.init_latent
 
         action_model_input = self.preprocess_action(obs['state'])
         action_model_input = action_model_input.to(latent_model_input)
         logger.info(
-            f"get KV cache obs: {latent_model_input.shape} {action_model_input.shape}"
+            f"get KV cache obs: {latent_model_input.shape} {action_model_input.shape},"
+            f"state={obs['state'].shape}, "
+            f"frame_st_id={self.frame_st_id}"
         )
         input_dict = self._prepare_latent_input(latent_model_input,
                                                 action_model_input,
@@ -617,10 +798,24 @@ class VA_Server:
                 f"################# Compute KV Cache #################")
             self._compute_kv_cache(obs)
             return dict()
+        # else:
+        #     logger.info(f"################# Infer One Chunk #################")
+        #     action, _ = self._infer(obs, frame_st_id=self.frame_st_id)
+        #     return dict(action=action)
         else:
             logger.info(f"################# Infer One Chunk #################")
-            action, _ = self._infer(obs, frame_st_id=self.frame_st_id)
-            return dict(action=action)
+            budget = self.aci_controller.select_budget()
+            action, latents = self._infer(
+                obs,
+                frame_st_id=self.frame_st_id,
+                budget=budget,
+            )
+            return dict(
+                action=action,
+                commit_len=budget.commit_len,
+                aci_mode=budget.mode,
+                aci_residual=self.last_aci_residual,
+            )
     
     def decode_one_video(self, latents, output_type):
         latents = latents.to(self.vae.dtype)

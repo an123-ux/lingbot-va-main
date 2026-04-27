@@ -562,22 +562,31 @@ def eval_policy(task_name,
 
             ret = model.infer(dict(obs=first_obs, prompt=prompt, save_visualization=save_visualization, video_guidance_scale=video_guidance_scale, action_guidance_scale=action_guidance_scale)) #(TASK_ENV, model, observation)
             action = ret['action']
+            commit_len = int(ret.get("commit_len", action.shape[1]))
+            commit_len = max(1, min(commit_len, action.shape[1]))
+
+            # First chunk contains a dummy/conditioned action frame at index 0.
+            # Keep at least 2 frames so that frame 1 can be executed and frame 0 can be cached as the initial action condition.
+            if first and action.shape[1] > 1:
+                commit_len = max(commit_len, 2)
+
+            action_exec = action[:, :commit_len, :]
             if 'video' in ret:
                 imagined_video = ret['video']
                 gen_video_list.append(imagined_video)
             key_frame_list = []
 
-            assert action.shape[2] % 4 == 0
-            action_per_frame = action.shape[2] // 4
+            assert action_exec.shape[2] % 4 == 0
+            action_per_frame = action_exec.shape[2] // 4
 
-            start_idx = 1 if first else 0
-            for i in range(start_idx, action.shape[1]):
-                for j in range(action.shape[2]):
-                    raw_action_step = action[:, i, j].flatten() 
+            start_idx = 1 if (first and action_exec.shape[1] > 1) else 0
+            for i in range(start_idx, action_exec.shape[1]):
+                for j in range(action_exec.shape[2]):
+                    raw_action_step = action_exec[:, i, j].flatten() 
                     full_action_history.append(raw_action_step)
 
-                    ee_action = action[:, i, j]
-                    if action.shape[0] == 14:
+                    ee_action = action_exec[:, i, j]
+                    if action_exec.shape[0] == 14:
                         ee_action = np.concatenate([
                             ee_action[:3],
                             euler2quat(ee_action[3], ee_action[4], ee_action[5]),
@@ -585,7 +594,7 @@ def eval_policy(task_name,
                             euler2quat(ee_action[10], ee_action[11], ee_action[12]),
                             ee_action[13:14]
                         ])
-                    elif action.shape[0] == 16:
+                    elif action_exec.shape[0] == 16:
                         ee_action =  add_init_pose(ee_action, inint_eef_pose)
                         ee_action = np.concatenate([
                             ee_action[:3],
@@ -605,7 +614,7 @@ def eval_policy(task_name,
                     
             first = False
 
-            model.infer(dict(obs = key_frame_list, compute_kv_cache=True, imagine=False, save_visualization=save_visualization, state=action))
+            model.infer(dict(obs = key_frame_list, compute_kv_cache=True, imagine=False, save_visualization=save_visualization, state=action_exec))
   
             if TASK_ENV.eval_success:
                 succ = True
@@ -697,4 +706,3 @@ if __name__ == "__main__":
     Sapien_TEST()
     usr_args = parse_args_and_config()
     main(usr_args)
-

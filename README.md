@@ -181,8 +181,8 @@ export VK_ICD_FILENAMES=/root/miniconda3/envs/axx/lib/python3.10/site-packages/s
  **Executing the Inference Client**
 ```bash
 # single GPU
-task_name="place_a2b_left";
-save_root="/shengqiran/axx/lingbot-va-main/results/0417";
+task_name="handover_mic";
+save_root="/shengqiran/axx/lingbot-va-main/results/0427";
 bash evaluation/robotwin/launch_client.sh ${save_root} ${task_name}
 
 # multi-GPU

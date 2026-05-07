@@ -181,13 +181,13 @@ export VK_ICD_FILENAMES=/root/miniconda3/envs/axx/lib/python3.10/site-packages/s
  **Executing the Inference Client**
 ```bash
 # single GPU
-task_name="beat_block_hammer";
-save_root="/shengqiran/axx/lingbot-va-main/results/0427—1";
+task_name="put_bottles_dustbin";
+save_root="/shengqiran/axx/lingbot-va-main/results/0506";
 bash evaluation/robotwin/launch_client.sh ${save_root} ${task_name}
 
 # multi-GPU
-save_root="/shengqiran/axx/lingbot-va-main/results/"
-task_group_id=0;
+save_root="/shengqiran/axx/lingbot-va-main/results/id_4"
+task_group_id=4;
 bash evaluation/robotwin/launch_client_multigpus.sh ${save_root} ${task_group_id}
 ```
 
@@ -225,6 +225,7 @@ Download the post-training dataset from HuggingFace:
 
 ```bash
 huggingface-cli download --repo-type dataset robbyant/robotwin-clean-and-aug-lerobot --local-dir /path/to/your/dataset
+huggingface-cli download --repo-type dataset --resume-download robbyant/robotwin-clean-and-aug-lerobot --local-dir /shengqiran/axx/lingbot-va-main/data --local-dir-use-symlinks False
 ```
 
 ### Custom Dataset Preparation
